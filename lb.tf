@@ -30,6 +30,7 @@ resource "aws_lb" "lb" {
   tags = merge(
     local.tags,
     { Name = "${local.load_balancer_name} LB" },
+    { "pbs:waf-tier" = var.waf_tier },
   )
 }
 
