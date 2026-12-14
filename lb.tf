@@ -6,6 +6,8 @@ resource "aws_lb" "lb" {
   idle_timeout                     = var.idle_timeout
   enable_cross_zone_load_balancing = var.enable_cross_zone_load_balancing
   enable_deletion_protection       = var.enable_deletion_protection
+  # Only valid on application load balancers; left unset on NLBs.
+  drop_invalid_header_fields = var.load_balancer_type == "application" ? var.drop_invalid_header_fields : null
 
 
   internal = local.internal

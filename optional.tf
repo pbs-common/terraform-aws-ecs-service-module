@@ -346,6 +346,17 @@ EOT
   type        = bool
 }
 
+variable "drop_invalid_header_fields" {
+  description = <<EOT
+(optional) Have the application load balancer drop HTTP headers whose names are not valid
+(anything other than letters, digits and hyphens) instead of passing them to the targets.
+Defaults to `false`, the AWS default, so adopting this version changes nothing on its own.
+Ignored for network load balancers. Recommended `true` (AWS Security Hub control ELB.4).
+EOT
+  default     = false
+  type        = bool
+}
+
 variable "load_balancer_name" {
   description = "Load balancer name. Will default to product if not defined."
   default     = null
